@@ -1,5 +1,5 @@
 import { buildV15MarketModel } from './v15_market_geometry.js';
-/** Original V1.5 detailed Label Front Parts Bin scene; visual-only, no physical validation. */
+/** Original V1.7 detailed Label Front Parts Bin scene; visual-only, no physical validation. */
 export const assetMeta = {
   "id": "print-commerce.label-front-parts-bin.001",
   "slug": "label-front-parts-bin",
@@ -16,7 +16,7 @@ export const assetMeta = {
     "original",
     "market-inspired",
     "detailed",
-    "v15"
+    "v17"
   ],
   "generator": "createLabelFrontPartsBin",
   "source_path": "src/models/label_front_parts_bin.js",
@@ -30,7 +30,7 @@ export const assetMeta = {
   ],
   "accent": "#c79d56",
   "style": "Original Refined Procedural",
-  "collection": "v1.5",
+  "collection": "v1.7",
   "preview_path": "public/thumbs/label-front-parts-bin.webp",
   "cad_path": "printables/v15/label-front-parts-bin.scad",
   "geometry_revision": "1.5.0",
