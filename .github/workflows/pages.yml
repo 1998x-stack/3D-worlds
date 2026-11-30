@@ -16,6 +16,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  geometry-shards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        offset: [0, 160, 320, 480, 640]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install model dependencies
+        run: npm install --no-audit --no-fund
+      - name: Validate procedural geometry shard
+        run: node scripts/validate_models.mjs --offset ${{ matrix.offset }} --limit 160
+
   verify:
     runs-on: ubuntu-latest
     steps:
@@ -79,8 +96,11 @@ jobs:
           retention-days: 30
       - name: Install frontend dependencies
         run: npm install --no-audit --no-fund
-      - name: Check model geometry and coordinates
-        run: node scripts/validate_models.mjs
+      - name: Targeted recent generator regression
+        run: |
+          node scripts/validate_models.mjs --id print-commerce.eyewear-display-stand.001
+          node scripts/validate_models.mjs --id furniture.monitor-cantilever-bridge.001
+          node scripts/validate_models.mjs --id furniture.modular-rail-desk-shelf.001
       - name: Validate refined Three.js detail geometry and canonical dimensions
         run: npm run test:refined-commerce
       - name: Verify additive V1.7 geometry recipes
@@ -91,6 +111,8 @@ jobs:
           node scripts/audit_assembly.mjs examples/assembly/six-wheel-rover.json
       - name: Validate deterministic assembly instructions
         run: node --test tests/assembly_steps.test.mjs
+      - name: Validate full catalog release index contracts
+        run: node --test tests/release_index.test.mjs
       - name: Validate cache invalidation and transitive source fingerprints
         run: node --test tests/incremental_fingerprints.test.mjs
       - name: Verify dependency-complete model sources in real Node consumers
@@ -154,6 +176,10 @@ jobs:
             public/thumbs/
             public/generated/
           retention-days: 7
+      - name: Build and hash immutable published release manifest
+        run: |
+          python3 scripts/export_static_catalog.py
+          npm run build:release-index
       - name: Build Vite static site
         run: npm run build
       - name: Verify interactive Assembly Lab in real Chromium
@@ -175,7 +201,7 @@ jobs:
 
   deploy:
     if: github.event_name != 'pull_request'
-    needs: verify
+    needs: [verify, geometry-shards]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
