@@ -200,7 +200,7 @@ jobs:
           retention-days: 7
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: [verify, geometry-shards]
     runs-on: ubuntu-latest
     environment:
