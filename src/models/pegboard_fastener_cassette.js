@@ -1,5 +1,5 @@
 import { buildV15MarketModel } from './v15_market_geometry.js';
-/** Original V1.5 detailed Pegboard Fastener Cassette scene; visual-only, no physical validation. */
+/** Original V1.7 detailed Pegboard Fastener Cassette scene; visual-only, no physical validation. */
 export const assetMeta = {
   "id": "tools.pegboard-fastener-cassette.001",
   "slug": "pegboard-fastener-cassette",
@@ -15,7 +15,7 @@ export const assetMeta = {
     "original",
     "market-inspired",
     "detailed",
-    "v15"
+    "v17"
   ],
   "generator": "createPegboardFastenerCassette",
   "source_path": "src/models/pegboard_fastener_cassette.js",
@@ -29,7 +29,7 @@ export const assetMeta = {
   ],
   "accent": "#c79d56",
   "style": "Original Refined Procedural",
-  "collection": "v1.5",
+  "collection": "v1.7",
   "preview_path": "public/thumbs/pegboard-fastener-cassette.webp",
   "geometry_revision": "1.5.0",
   "refinement": "part-specific geometry + PBR material variation",
