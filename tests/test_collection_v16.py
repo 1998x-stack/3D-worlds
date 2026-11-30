@@ -14,14 +14,14 @@ class V16ModelCollectionTests(unittest.TestCase):
         cls.by_id={a['id']:a for a in cls.assets}
 
     def test_inventory_and_preserved_history(self):
-        self.assertEqual(len(self.assets),625)
-        self.assertEqual(len(self.by_id),625)
-        self.assertEqual(len({a['slug'] for a in self.assets}),625)
+        self.assertEqual(len(self.assets),685)
+        self.assertEqual(len(self.by_id),685)
+        self.assertEqual(len({a['slug'] for a in self.assets}),685)
         self.assertEqual(self.collection['asset_count'],30)
         self.assertEqual(self.collection['category_count'],13)
         self.assertEqual(sum(self.collection['category_counts'].values()),30)
         self.assertEqual(len(self.collection['assets']),30)
-        self.assertEqual([a['id'] for a in self.assets[-30:]], [e['id'] for e in self.collection['assets']])
+        self.assertEqual([a['id'] for a in self.assets[595:625]], [e['id'] for e in self.collection['assets']])
         self.assertEqual(sum(a.get('collection')=='v1.5' for a in self.assets),30)
         self.assertEqual(sum(a.get('collection')=='v1.6' for a in self.assets),30)
         self.assertEqual(self.collection['manufacturing_status'],'not_audited')

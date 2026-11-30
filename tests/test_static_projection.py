@@ -16,9 +16,9 @@ class StaticCatalogTest(unittest.TestCase):
             result = export(target=path)
             public = json.loads(path.read_text(encoding="utf8"))
             source = json.loads((ROOT / "catalog/models.json").read_text(encoding="utf8"))
-            self.assertEqual(len(source["assets"]), 625)
-            self.assertEqual(result["static_count"], 625)
-            self.assertEqual(result["total_catalog_count"], 625)
+            self.assertEqual(len(source["assets"]), 685)
+            self.assertEqual(result["static_count"], 685)
+            self.assertEqual(result["total_catalog_count"], 685)
             self.assertFalse(result["requires_remote_api_for_full_collection"])
             self.assertEqual(public["assets"], source["assets"])
             self.assertIn("scifi.ion-propulsion-test-platform.001",
