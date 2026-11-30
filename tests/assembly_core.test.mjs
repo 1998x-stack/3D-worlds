@@ -22,7 +22,10 @@ test('rejects missing components, cycles and nonunit joint axes',()=>{
  const invalid=clone();invalid.joints[0].axis=[.3,0,0];
  assert.equal(validateAssembly(invalid).ok,false);
  const loop=clone();loop.joints[0].parent='wheel-right-rear';
- assert.equal(validateAssembly(loop).ok,false);
+ loop.joints.find(j=>j.child==='wheel-right-rear').parent='wheel-left-front';
+ const cycleReport=validateAssembly(loop);
+ assert.equal(cycleReport.ok,false);
+ assert.ok(cycleReport.errors.some(error=>/unreachable|cycle/.test(error)));
 });
 test('revolute, prismatic and fixed kinematics enforce declared limits',()=>{
  const q=forwardKinematics(fixture,{'axle-left-front':Math.PI/2});
