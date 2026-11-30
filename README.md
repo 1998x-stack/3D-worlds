@@ -21,6 +21,7 @@
 ## Contents
 
 - [What is 3D Worlds?](#what-is-3d-worlds)
+- [V1.7/V1.8 reconciliation: 60 original models](#v17-and-v18--60-additive-original-models)
 - [V1.6 30 functional models](#v16--30-functional-original-research-led-models)
 - [V1.5 market-inspired original visual assets](#v15--30-market-inspired-original-visual-assets)
 - [V1.4.1 maker model fine-detail refresh](#v141--maker-model-fine-detail-refresh)
@@ -47,6 +48,8 @@
 
 At the **v1.4 catalog snapshot**, the repository documents **565 original models across 14 categories**. This includes a 50-design, OpenSCAD-backed overseas print-commerce collection (v1.3) and a later 30-model maker-inspired scene collection (v1.4). The definitive inventory is always `catalog/models.json` and `catalog/collections/`; do not assume a count in this prose remains current after later batches.
 
+**Current integrated catalog: 685 unique original model records across 14 categories** (625 preserved historical assets + 30 V1.7 + 30 V1.8). A manifest count does not itself prove rendered GLB or physical manufacturing qualification.
+
 The project serves several different audiences:
 
 | Audience | Practical entry point | What they receive |
@@ -57,9 +60,13 @@ The project serves several different audiences:
 | Designers and makers | [Print Workbench](https://1998x-stack.github.io/3D-worlds/#print-workflow), `printables/` | Initial geometric drafts and editable CAD prototypes |
 | Contributors and maintainers | `catalog/`, `scripts/`, `tests/` and GitHub Actions | A reproducible path to add, validate, review, and publish assets |
 
+## V1.7 and V1.8 · 60 additive original models
+
+This reconciliation preserves **all 625 published V1.5/V1.6 IDs and slugs**, then adds **30 original V1.7 models** from the former PR #31 branch and **30 distinct V1.8 models** from the former PR #32 branch. Read the [V1.7 inventory](docs/30-assets-v17.md), [V1.8 inventory](docs/30-assets-v18.md), and machine-readable [collection indexes](catalog/collections/). Visual scene geometries are editable but **not manufacturing CAD**. Four independent OpenSCAD candidates from the source branches remain unverified and are not sold or print-certified. The latest mainline CI and review status, not a committed model count, decides release readiness.
+
 ## V1.6 · 30 functional, original, research-led models
 
-The [v1.6 collection](docs/30-assets-v16.md) adds 30 new function-first, independently editable Three.js models across 13 categories. This is a stacked development branch depending on v1.5 PR #39: catalog target **625** (595 prior + 30 new). The models are **visual prototypes**, not fit-tested, manufacturing-certified, or sales-validated CAD products; generated preview/GLB/LOD evidence must be confirmed by CI.
+The [v1.6 collection](docs/30-assets-v16.md) adds 30 new function-first, independently editable Three.js models across 13 categories. This historical batch was integrated through PR #39 followed by PR #40, reaching **625** models before the separate V1.7/V1.8 additions. The models are **visual prototypes**, not fit-tested, manufacturing-certified, or sales-validated CAD products; generated preview/GLB/LOD evidence must be confirmed by CI.
 
 ## V1.5 · 30 market-inspired original visual assets
 
