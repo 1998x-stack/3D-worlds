@@ -1,5 +1,5 @@
 import { buildMarketV15 } from './market_v15_builder.js';
-/** V1.6 original visual design: Slotted Mini PC Airflow Case. 散热叶片、脚垫、端口面板、拆装螺钉. Not physically print-tested. */
+/** V1.8 original visual design: Slotted Mini PC Airflow Case. 散热叶片、脚垫、端口面板、拆装螺钉. Not physically print-tested. */
 export const assetMeta = {
   "id": "electronics.slotted-mini-pc-airflow-case.001",
   "slug": "slotted-mini-pc-airflow-case",
@@ -14,7 +14,7 @@ export const assetMeta = {
     "case",
     "electronics",
     "original",
-    "v16",
+    "v18",
     "market-inspired"
   ],
   "dimensions_m": [
@@ -28,7 +28,7 @@ export const assetMeta = {
   "license": "MIT",
   "author": "3D Worlds",
   "style": "Market Research Originals",
-  "collection": "v1.6",
+  "collection": "v1.8",
   "preview_path": "public/thumbs/slotted-mini-pc-airflow-case.webp",
   "accent": "#999bd8",
   "provenance_note": "Original 3D Worlds scene inspired by qualitative public market/maker signals; no reused third-party geometry, verified demand, certified printability or physical testing."
