@@ -85,6 +85,8 @@ jobs:
         run: npm run test:refined-commerce
       - name: Verify additive V1.7 geometry recipes
         run: node --test tests/v17_market_assets.test.mjs
+      - name: Verify dependency-complete model sources in real Node consumers
+        run: node --test tests/portable_source.test.mjs
       - name: Test GLB validator and batch ingest
         run: node scripts/test_ingest.mjs
       - name: Install headless Chromium for asset rendering
