@@ -85,6 +85,10 @@ jobs:
         run: npm run test:refined-commerce
       - name: Verify additive V1.7 geometry recipes
         run: node --test tests/v17_market_assets.test.mjs
+      - name: Validate editable six-wheel rover assembly and mechanical proxy safety
+        run: |
+          node --test tests/assembly_core.test.mjs
+          node scripts/audit_assembly.mjs examples/assembly/six-wheel-rover.json
       - name: Validate cache invalidation and transitive source fingerprints
         run: node --test tests/incremental_fingerprints.test.mjs
       - name: Verify dependency-complete model sources in real Node consumers
