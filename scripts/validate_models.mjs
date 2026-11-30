@@ -47,6 +47,7 @@ if (shardSetting === undefined) {
   const generator = module[asset.generator];
   if (typeof generator !== 'function') throw new Error('Missing generator: ' + asset.id);
   const object = generator();
+  if (asset.slug === 'eyewear-display-stand') console.log('DIAG eyewear: generator returned');
   if (!(object instanceof THREE.Group)) throw new Error('Generator must return THREE.Group: ' + asset.id);
   let meshes = 0, vertices = 0, triangles = 0;
   const names = new Set();
@@ -65,7 +66,9 @@ if (shardSetting === undefined) {
     const minimum = ['v0.6','v0.7','v0.8','v0.9','v1.0','v1.1','v1.2'].includes(asset.collection) ? 9 : asset.collection === 'v0.5' ? 8 : 5;
     if (meshes < minimum) throw new Error('Insufficient authored parts ('+minimum+') for '+asset.id);
   }
+  if (asset.slug === 'eyewear-display-stand') console.log('DIAG eyewear: before Box3');
   const boundingBox = new THREE.Box3().setFromObject(object);
+  if (asset.slug === 'eyewear-display-stand') console.log('DIAG eyewear: after Box3');
   const dimensions = boundingBox.getSize(new THREE.Vector3()).toArray();
   if (dimensions.some(n => !Number.isFinite(n) || n <= 0)) {
     throw new Error('Non-finite or degenerate bounds: ' + asset.id);
@@ -79,6 +82,7 @@ if (shardSetting === undefined) {
     }
   }
   if (triangles > 100000) throw new Error('Primitive asset exceeds 100k triangles: ' + asset.id);
+  if (asset.slug === 'eyewear-display-stand') console.log('DIAG eyewear: before disposal');
   object.traverse(node => {
     node.geometry?.dispose();
     if (node.material) {
