@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const manifest = JSON.parse(readFileSync(new URL('../catalog/models.json', import.meta.url), 'utf8'));
 // Isolate batches into fresh Node.js processes to bound retained Three.js heap.
 // Each child validates a disjoint deterministic partition; any failure is fatal.
-const SHARD_COUNT = 4;
+const SHARD_COUNT = 16;
 const shardSetting = process.env.MODEL_VALIDATE_SHARD_INDEX;
 const proceduralCount = manifest.assets.filter(asset => asset.kind === 'procedural').length;
 if (proceduralCount < 485) {
@@ -43,6 +43,7 @@ if (shardSetting === undefined) {
     throw new Error('Unsafe model source path: ' + asset.id);
   }
   const module = await import(pathToFileURL(filepath).href);
+  console.log('BEGIN MODEL', asset.id);
   const generator = module[asset.generator];
   if (typeof generator !== 'function') throw new Error('Missing generator: ' + asset.id);
   const object = generator();
