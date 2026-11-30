@@ -49,6 +49,7 @@ jobs:
       - name: Verify mirrored Skills and Python canonical catalog
         run: |
           python3 scripts/verify_skill_mirrors.py
+          python3 scripts/verify_skill_packages_v15.py
           python3 scripts/catalog.py validate
           python3 scripts/catalog.py build
           python3 scripts/export_static_catalog.py
@@ -58,5 +59,7 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Check 3D mesh geometry, names and bounds
         run: node scripts/validate_models.mjs
+      - name: Audit V1.7 authored market geometry
+        run: node --test tests/v17_market_assets.test.mjs
       - name: Compile Vite static gallery
         run: npm run build
