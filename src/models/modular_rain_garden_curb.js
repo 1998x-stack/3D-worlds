@@ -1,5 +1,5 @@
 import { buildV15MarketModel } from './v15_market_geometry.js';
-/** Original V1.5 detailed Modular Rain Garden Curb scene; visual-only, no physical validation. */
+/** Original V1.7 detailed Modular Rain Garden Curb scene; visual-only, no physical validation. */
 export const assetMeta = {
   "id": "urban.modular-rain-garden-curb.001",
   "slug": "modular-rain-garden-curb",
@@ -16,7 +16,7 @@ export const assetMeta = {
     "original",
     "market-inspired",
     "detailed",
-    "v15"
+    "v17"
   ],
   "generator": "createModularRainGardenCurb",
   "source_path": "src/models/modular_rain_garden_curb.js",
@@ -30,7 +30,7 @@ export const assetMeta = {
   ],
   "accent": "#c79d56",
   "style": "Original Refined Procedural",
-  "collection": "v1.5",
+  "collection": "v1.7",
   "preview_path": "public/thumbs/modular-rain-garden-curb.webp",
   "geometry_revision": "1.5.0",
   "refinement": "part-specific geometry + PBR material variation",
