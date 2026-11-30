@@ -201,7 +201,7 @@ export function buildRefinedCommerceBatch03(spec) {
       beam('temple-rest-'+s,[s*30,56,0],[s*51,68,23],3,'dark');
       sphere('temple-tip-'+s,s*51,68,23,3,3,3,'light');
       box('foot-pad-'+s,17,5,20,s*40,8,0,'dark');
-      for(let i=0;i<3;i)sphere('nose-grip-'+s,s*28,58+i*3,-5,2.5,2.5,2.5,'light');
+      for(let i=0;i<3;i++)sphere('nose-grip-'+s+'-'+i,s*28,58+i*3,-5,2.5,2.5,2.5,'light');
     }
     beam('bridge-left',[-10,79,0],[0,87,0],4);
     beam('bridge-right',[0,87,0],[10,79,0],4);
