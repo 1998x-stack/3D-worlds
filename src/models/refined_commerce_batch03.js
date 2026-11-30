@@ -18,7 +18,6 @@ const RAD = Math.PI / 180;
 
 export function buildRefinedCommerceBatch03(spec) {
   if (!selected.has(spec.slug)) return null;
-  if (spec.slug === 'eyewear-display-stand') console.error('EYEWATCH 1 build entered');
   const root = new THREE.Group();
   root.name = spec.title + ' · detail batch 03';
   const materials = {
@@ -196,21 +195,19 @@ export function buildRefinedCommerceBatch03(spec) {
   }
   case 'eyewear-display-stand': {
     base(114,104,7);
-    console.error('EYEWATCH 2 base done');
     for(const s of [-1,1]){
       beam('outer-upright-'+s,[s*42,7,0],[s*30,56,0],5,'shell');
       beam('inner-bridge-'+s,[s*30,56,0],[s*10,79,0],4,'trim');
       beam('temple-rest-'+s,[s*30,56,0],[s*51,68,23],3,'dark');
       sphere('temple-tip-'+s,s*51,68,23,3,3,3,'light');
       box('foot-pad-'+s,17,5,20,s*40,8,0,'dark');
-      for(let i=0;i<3;i)sphere('nose-grip-'+s+'-'+i,s*28,58+i*3,-5,2.5,2.5,2.5,'light');
+      for(let i=0;i<3;i++)sphere('nose-grip-'+s+'-'+i,s*28,58+i*3,-5,2.5,2.5,2.5,'light');
     }
     beam('bridge-left',[-10,79,0],[0,87,0],4);
     beam('bridge-right',[0,87,0],[10,79,0],4);
     beam('top-crest',[0,87,0],[0,96,0],3.5,'trim');
     sphere('bridge-finial',0,98,0,4,4,4,'light');
     for(let i=0;i<6;i++)cylinder('base-rivet-'+i,2,3,-40+i*16,8,-24,'trim',16);
-    console.error('EYEWATCH 3 primary geometry done');
     break;
   }
   case 'retro-cartridge-rack': {
@@ -403,12 +400,8 @@ export function buildRefinedCommerceBatch03(spec) {
   }
   default: throw new Error('Missing batch-03 preview for '+spec.slug);
   }
-  if (spec.slug === 'eyewear-display-stand') console.error('EYEWATCH 4 before second pass');
   const secondPassParts=addBatch03SecondPassDetails(root,spec);
-  if (spec.slug === 'eyewear-display-stand') console.error('EYEWATCH 5 after second pass');
-  if (spec.slug === 'eyewear-display-stand') console.error('EYEWATCH 6 before bounds');
   const bounds=new THREE.Box3().setFromObject(root);
-  if (spec.slug === 'eyewear-display-stand') console.error('EYEWATCH 7 after bounds');
   const size=bounds.getSize(new THREE.Vector3());
   if(size.x<=0||size.y<=0||size.z<=0) throw new Error('Degenerate batch-03 preview '+spec.slug);
   const [w,h,d]=spec.dimensions_m;
@@ -416,6 +409,5 @@ export function buildRefinedCommerceBatch03(spec) {
   root.position.set(-.5*(bounds.min.x+bounds.max.x)*root.scale.x,
     -bounds.min.y*root.scale.y,-.5*(bounds.min.z+bounds.max.z)*root.scale.z);
   root.userData={cadSource:spec.cad_path,refinedBatch:'03',detailPass:2,secondPassParts,manufacturingStatus:'unverified'};
-  if (spec.slug === 'eyewear-display-stand') console.error('EYEWATCH 8 ready to return');
   return root;
 }
