@@ -21,7 +21,7 @@ class PrCiContracts(unittest.TestCase):
                      'audit_v14_manufacturing.py', 'github.ref == \'refs/heads/main\'',
                      '.cache/print/refined-batch-03-audit.json'):
             with self.subTest(gate=gate): self.assertIn(gate, yml)
-        self.assertIn('          path: |\\n            .cache/print/refined-batch-01-audit.json', yml)
+        self.assertIn('          path: |\n            .cache/print/refined-batch-01-audit.json', yml)
         self.assertIn('offset: [0, 160, 320, 480, 640]', yml)
         self.assertIn('npm run build:release-index', yml)
 
