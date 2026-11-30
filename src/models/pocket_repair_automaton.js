@@ -1,5 +1,5 @@
 import { buildV15MarketModel } from './v15_market_geometry.js';
-/** Original V1.5 detailed Pocket Repair Automaton scene; visual-only, no physical validation. */
+/** Original V1.7 detailed Pocket Repair Automaton scene; visual-only, no physical validation. */
 export const assetMeta = {
   "id": "characters.pocket-repair-automaton.001",
   "slug": "pocket-repair-automaton",
@@ -15,7 +15,7 @@ export const assetMeta = {
     "original",
     "market-inspired",
     "detailed",
-    "v15"
+    "v17"
   ],
   "generator": "createPocketRepairAutomaton",
   "source_path": "src/models/pocket_repair_automaton.js",
@@ -29,7 +29,7 @@ export const assetMeta = {
   ],
   "accent": "#c79d56",
   "style": "Original Refined Procedural",
-  "collection": "v1.5",
+  "collection": "v1.7",
   "preview_path": "public/thumbs/pocket-repair-automaton.webp",
   "geometry_revision": "1.5.0",
   "refinement": "part-specific geometry + PBR material variation",
