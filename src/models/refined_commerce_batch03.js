@@ -18,7 +18,6 @@ const RAD = Math.PI / 180;
 
 export function buildRefinedCommerceBatch03(spec) {
   if (!selected.has(spec.slug)) return null;
-  if (spec.slug === 'eyewear-display-stand') console.log('DIAG eyewear: begin build');
   const root = new THREE.Group();
   root.name = spec.title + ' · detail batch 03';
   const materials = {
@@ -401,12 +400,8 @@ export function buildRefinedCommerceBatch03(spec) {
   }
   default: throw new Error('Missing batch-03 preview for '+spec.slug);
   }
-  if (spec.slug === 'eyewear-display-stand') console.log('DIAG eyewear: before second pass');
   const secondPassParts=addBatch03SecondPassDetails(root,spec);
-  if (spec.slug === 'eyewear-display-stand') console.log('DIAG eyewear: after second pass');
-  if (spec.slug === 'eyewear-display-stand') console.log('DIAG eyewear: before internal bounds');
   const bounds=new THREE.Box3().setFromObject(root);
-  if (spec.slug === 'eyewear-display-stand') console.log('DIAG eyewear: after internal bounds');
   const size=bounds.getSize(new THREE.Vector3());
   if(size.x<=0||size.y<=0||size.z<=0) throw new Error('Degenerate batch-03 preview '+spec.slug);
   const [w,h,d]=spec.dimensions_m;
