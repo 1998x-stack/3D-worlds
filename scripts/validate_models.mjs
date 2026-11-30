@@ -4,11 +4,39 @@ import * as THREE from 'three';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const manifest = JSON.parse(readFileSync(new URL('../catalog/models.json', import.meta.url), 'utf8'));
-let checked = 0;
-for (const asset of manifest.assets) {
+// Isolate batches into fresh Node.js processes to bound retained Three.js heap.
+// Each child validates a disjoint deterministic partition; any failure is fatal.
+const SHARD_COUNT = 4;
+const shardSetting = process.env.MODEL_VALIDATE_SHARD_INDEX;
+const proceduralCount = manifest.assets.filter(asset => asset.kind === 'procedural').length;
+if (proceduralCount < 485) {
+  throw new Error('Expected at least 485 registered procedural models; found ' + proceduralCount);
+}
+if (shardSetting === undefined) {
+  for (let shard = 0; shard < SHARD_COUNT; shard += 1) {
+    const result = spawnSync(process.execPath, [fileURLToPath(import.meta.url)], {
+      env: { ...process.env, MODEL_VALIDATE_SHARD_INDEX: String(shard) },
+      stdio: 'inherit',
+      timeout: 180000,
+    });
+    if (result.error) throw result.error;
+    if (result.status !== 0) {
+      throw new Error('Geometry audit failed in shard ' + shard + ': ' + result.status);
+    }
+  }
+  console.log('Verified all', proceduralCount, 'procedural models across', SHARD_COUNT, 'isolated shards');
+} else {
+  const shard = Number(shardSetting);
+  if (!Number.isInteger(shard) || shard < 0 || shard >= SHARD_COUNT) {
+    throw new Error('Invalid MODEL_VALIDATE_SHARD_INDEX: ' + shardSetting);
+  }
+  const subset = manifest.assets.filter((asset, index) => index % SHARD_COUNT === shard);
+  let checked = 0;
+  for (const asset of subset) {
   if (asset.kind !== 'procedural') continue;
   const filepath = resolve(root, asset.source_path);
   if (!filepath.startsWith(resolve(root, 'src/models') + '/')) {
@@ -59,7 +87,9 @@ for (const asset of manifest.assets) {
   checked += 1;
   console.log('OK', asset.id, { meshes, vertices, triangles: Math.round(triangles), dimensions });
 }
-if (checked !== manifest.assets.filter(asset => asset.kind === 'procedural').length || checked < 485) {
-  throw new Error('Expected all 485+ registered procedural models to validate; found ' + checked);
+  const expected = subset.filter(asset => asset.kind === 'procedural').length;
+  if (checked !== expected) {
+    throw new Error('Shard ' + shard + ' processed ' + checked + ' of ' + expected + ' procedural assets');
+  }
+  console.log('Verified shard', shard + 1, 'of', SHARD_COUNT, ':', checked, 'procedural models');
 }
-console.log('Verified', checked, 'procedural models');
