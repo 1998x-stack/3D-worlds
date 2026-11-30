@@ -1,5 +1,5 @@
 import { buildV15MarketModel } from './v15_market_geometry.js';
-/** Original V1.5 detailed Cable Reel Matrix scene; visual-only, no physical validation. */
+/** Original V1.7 detailed Cable Reel Matrix scene; visual-only, no physical validation. */
 export const assetMeta = {
   "id": "electronics.cable-reel-matrix.001",
   "slug": "cable-reel-matrix",
@@ -15,7 +15,7 @@ export const assetMeta = {
     "original",
     "market-inspired",
     "detailed",
-    "v15"
+    "v17"
   ],
   "generator": "createCableReelMatrix",
   "source_path": "src/models/cable_reel_matrix.js",
@@ -29,7 +29,7 @@ export const assetMeta = {
   ],
   "accent": "#79b8a3",
   "style": "Original Refined Procedural",
-  "collection": "v1.5",
+  "collection": "v1.7",
   "preview_path": "public/thumbs/cable-reel-matrix.webp",
   "geometry_revision": "1.5.0",
   "refinement": "part-specific geometry + PBR material variation",
